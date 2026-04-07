@@ -6,9 +6,12 @@
     box-sizing: border-box;
 }
 
-body {
-    font-family: 'Arial', sans-serif;
-    background-color: #F7FAFC;
+body{
+     background-image: url('image2.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
 }
 
 .navbar {
@@ -70,15 +73,21 @@ body {
 .viewport {
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    align-content: center;
     margin: 30px 100px;
     padding: 20px;
-    background-color: #fff;
+    background-color: rgba(255, 255, 255, 0.6);
     border: 5px solid #E2E8F0;
     border-radius: 10px;
 }
 .viewport h4 {
     margin-bottom: 20px;
     color: #2D3748;
+}
+
+.add-vehicle, .manage-bookings {
+    width: 500px;
 }
 
 form {
