@@ -1,122 +1,202 @@
 * {
-    color: #2D3748;
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+    color: #2D3748;
+}
+
+html, body {
+    min-height: 100%;
 }
 
 body {
     font-family: 'Arial', sans-serif;
-    background-color: #F7FAFC;
+    background-color: #f7fafc;
+    color: #2d3748;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button,
+.headerBtn,
+input,
+select {
+    font: inherit;
 }
 
 .background {
+    min-height: 100vh;
     background-image: url('image2.jpg');
     background-size: cover;
     background-position: center;
-    height: 100vh;
     display: flex;
     flex-direction: column;
-    position: relative;
 }
 
 .navbar {
-    background-color: #F7FAFC;
-    text-align: center;
+    background-color: rgba(247, 250, 252, 0.95);
+    padding: 18px 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.navbar a {
+.navbar .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     text-decoration: none;
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 700;
-    color: #4299E1;
+    color: #2b6cb0;
+}
 
+.navbar .navbar-brand img {
+    display: block;
+    width: 40px;
+    height: 32px;
 }
 
 .header {
-    padding: 15px 15%;
-
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    padding: 25px 24px;
 }
 
 .headerBtn {
-    text-align: center;
-    width: 140px;
-    padding: 10px 0;
-    background-color: #4299E1;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 140px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 28px;
+    background-color: #4299e1;
     color: #fff;
-    border: 2px solid transparent;
     font-weight: 700;
-    font-size: 14px;
-    border-radius: 25px;
-    transition: 0.3s;
-}
-
-.headerBtn a{
+    letter-spacing: 0.02em;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    cursor: pointer;
     text-decoration: none;
-    color: #fff;
 }
 
 .headerBtn:hover {
-    background-color: #1A365D;
-    cursor: pointer;
+    background-color: #1a365d;
+    transform: translateY(-1px);
 }
 
 .detail {
-    position: absolute;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: rgba(255, 255, 255, 0.8);
-    margin-bottom: 100px;
-    padding: 20px;
-    border-radius: 10px;
-    min-width: 600px;
-    max-width: 70%;
     margin: auto;
+    width: min(100%, 760px);
+    padding: 34px 32px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(45, 55, 72, 0.15);
     text-align: center;
-    margin-top: 50px;
 }
 
-/* Book A Ride */
-.bookride, .contactus {
-    display: flex;
-    flex-direction: column;
+.detail h1 {
+    font-size: clamp(2.4rem, 3vw, 3.8rem);
+    margin-bottom: 18px;
+}
+
+.detail p {
+    font-size: 1rem;
+    max-width: 760px;
+    margin: 0 auto;
+    color: #4a5568;
+}
+
+.bookride,
+.contactus {
+    background-color: #edf2f7;
+    padding: 60px 24px;
     text-align: center;
-    gap: 20px;
-    padding: 50px 15%;
-    background-color: #E2E8F0;
 }
 
-.bookride h2, .contactus h2 {
-    font-size: 32px;
-    font-weight: 700;
-    color: #2D3748;
+.bookride h2,
+.contactus h2 {
+    font-size: clamp(2rem, 2.5vw, 2.8rem);
+    margin-bottom: 16px;
 }
 
-/* Footer */
+.bookride p,
+.contactus p {
+    max-width: 760px;
+    margin: 0 auto;
+    color: #4a5568;
+    font-size: 1rem;
+}
+
 .footer {
-      background-color: #4299E1;
+    background-color: #4299e1;
     color: #fff;
-    font-size: 30px;
-    font-weight: 600;
     text-align: center;
-    padding:  0;
+    padding: 18px 24px;
+    font-weight: 600;
 }
 
-/* Admin page */
-.container {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: 50px 15%;
+@media (max-width: 900px) {
+    .header {
+        padding-inline: 16px;
+    }
+
+    .detail {
+        padding: 28px 20px;
+    }
+
+    .bookride,
+    .contactus {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
 }
 
-.title {
-    display: flex;
-    flex-direction: row;
-    padding: 10px 0;
+@media (max-width: 640px) {
+    .navbar a {
+        font-size: 20px;
+    }
+
+    .header {
+        justify-content: center;
+    }
+
+    .headerBtn {
+        min-width: 100%;
+    }
+
+    .detail {
+        border-radius: 18px;
+    }
+
+    .bookride,
+    .contactus {
+        padding: 40px 16px;
+    }
+
+    .footer {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .detail h1 {
+        font-size: 2.4rem;
+    }
+
+    .detail p,
+    .bookride p,
+    .contactus p {
+        font-size: 0.96rem;
+    }
 }
