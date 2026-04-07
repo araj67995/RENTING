@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vehicle Renting</title>
+    <link href="style3.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Top section -->
+    <nav class="navbar">
+      <div class="">
+        <a class="navbar-brand" href="#">
+          <img
+            src="logo.png"
+            alt="Logo"
+            width="40"
+            height="32"
+            class="d-inline-block align-text-top"
+          />
+          Vehicle Renting
+        </a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="title">
+        <h3>Admin Dashboard</h3>
+        <span
+          >Welcome, Admin! Here you can manage your vehicle rental
+          service.</span
+        >
+      </div>
+
+      <div class="admin-actions">
+        <button class="headerBtn" onclick="add()">Add New Vehicle</button>
+        <button class="headerBtn" onclick="manage()">Manage Bookings</button>
+        <button class="headerBtn" onclick="viewCustomers()">View Customers</button>
+        <button class="headerBtn" onclick="generateReports()">Generate Reports</button>
+      </div>
+
+    </div>
+
+      <!-- Add new vehicle -->
+      <div class="add-vehicle viewport">
+        <h4>Add New Vehicle</h4>
+        <form action="" method="post">
+          <input
+            type="text"
+            name="reg"
+            placeholder="Registration Number"
+            required
+          />
+          <input type="text" name="model" placeholder="Model" required />
+          <input type="number" name="year" placeholder="Year" required />
+          <input
+            type="number"
+            name="price_per_day"
+            placeholder="Price per Day"
+            required
+          />
+          <button type="submit">Add Vehicle</button>
+        </form>
+      </div>
+    </div>
+    <!-- manage bookings -->
+    <div class="manage-bookings viewport">
+      <h4>Manage Bookings</h4>
+      <form action="" method="post">
+        <input type="text" name="name" placeholder="Customer Name" required />
+        <input type="date" name="booking_date" required />
+        <select name="vehicleNo">
+          <option value="">Select Vehicle</option>
+          <option value="1">Vehicle 1</option>
+          <option value="2">Vehicle 2</option>
+          <option value="3">Vehicle 3</option>
+        </select>
+        <input
+          type="text"
+          name="dl"
+          placeholder="Driver's License Number"
+          required
+        />
+        <input type="text" name="aadhaar" placeholder="Aadhaar" required />
+        <input
+          type="number"
+          name="contact"
+          placeholder="Contact Number"
+          required
+        />
+        <label>Status</label>
+        <div class="status">
+            <span><input type="radio" name="status" value="paid" required /> Paid</span>
+        <span><input type="radio" name="status" value="pending" required /> Due</span>
+        </div>
+        <button type="submit">Update Booking</button>
+      </form>
+    </div>
+
+    <!-- view customers -->
+    <div class="view-customers viewport">
+      <h4>View Customers</h4>
+      <table>
+        <tr>
+          <th>Name</th>
+          <th>Contact</th>
+          <th>Date</th>
+          <th>Vehicle No</th>
+          <th>Driver's License</th>
+          <th>Aaddhar</th>
+          <th>Status</th>
+        </tr>
+        <tr>
+          <td>John Doe</td>
+          <td>123-456-7890</td>
+          <td>25-10-2024</td>
+          <td>BR 01 GH 1989</td>
+          <td>DL123456</td>
+          <td>AADHAR123456</td>
+          <td>Paid</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- // generate reports -->
+    <div class="generate-reports viewport">
+      <h4>Generate Reports</h4>
+      <table>
+        <tr>
+            <th>Avaliable Vehicles</th>
+            <th>Rented Vehicles</th>
+            <th>Total Revenue</th>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>10</td>
+            <td>$5000</td>
+      </table>
+      </form>
+
+      <script>
+        window.onload = function () {
+  add(); // or whichever section you want default
+  };
+        function add() {
+          document.querySelector('.add-vehicle').style.display = 'block';
+          document.querySelector('.manage-bookings').style.display = 'none';
+          document.querySelector('.view-customers').style.display = 'none';
+          document.querySelector('.generate-reports').style.display = 'none';
+        }
+
+        function manage() {
+          document.querySelector('.add-vehicle').style.display = 'none';
+          document.querySelector('.manage-bookings').style.display = 'block';
+          document.querySelector('.view-customers').style.display = 'none';
+          document.querySelector('.generate-reports').style.display = 'none';
+        }
+
+        function viewCustomers() {
+          document.querySelector('.add-vehicle').style.display = 'none';
+          document.querySelector('.manage-bookings').style.display = 'none';
+          document.querySelector('.view-customers').style.display = 'block';
+          document.querySelector('.generate-reports').style.display = 'none';
+        }
+
+        function generateReports() {
+          document.querySelector('.add-vehicle').style.display = 'none';
+          document.querySelector('.manage-bookings').style.display = 'none';
+          document.querySelector('.view-customers').style.display = 'none';
+          document.querySelector('.generate-reports').style.display = 'block';
+        }
+      </script>
+  </body>
+</html>

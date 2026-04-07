@@ -1,0 +1,119 @@
+/* Admin page */
+* {
+    color: #2D3748;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #F7FAFC;
+}
+
+.navbar {
+    background-color: #F7FAFC;
+    text-align: center;
+}
+
+.navbar a{
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: 700;
+    color: #4299E1;
+
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.title {
+    display: flex;
+    flex-direction: row;
+    padding: 10px 35px;
+    gap: 30px;
+}
+
+.admin-actions {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    padding: 0px 35px 10px;
+    justify-content: space-evenly;
+}
+.headerBtn, button {
+    text-align: center;
+    width: 140px;
+    padding: 10px 0;
+    background-color: #4299E1;
+    color: #fff;
+    border: 2px solid transparent;
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.headerBtn a{
+    text-decoration: none;
+    color: #fff;
+}
+
+.headerBtn:hover, button:hover {
+    background-color: #1A365D;
+    cursor: pointer;
+}
+
+.viewport {
+    display: flex;
+    flex-direction: column;
+    margin: 30px 100px;
+    padding: 20px;
+    background-color: #fff;
+    border: 5px solid #E2E8F0;
+    border-radius: 10px;
+}
+.viewport h4 {
+    margin-bottom: 20px;
+    color: #2D3748;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"] {
+    padding: 10px;
+    border: 1px solid #CBD5E0;
+    border-radius: 5px;
+}
+
+select {
+    padding: 10px;
+    border: 1px solid #CBD5E0;
+    border-radius: 5px;
+}
+
+.status {
+    display: flex;
+    gap: 20px;
+}
+
+ table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #E2E8F0;
+    width: auto;
+    height: 40px;
+    text-align: center;
+}
