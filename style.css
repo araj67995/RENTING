@@ -1,0 +1,108 @@
+* {
+    color: #2D3748;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #F7FAFC;
+}
+
+.background {
+    background-image: url('image2.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.navbar {
+    background-color: #F7FAFC;
+    text-align: center;
+}
+
+.navbar a {
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: 700;
+    color: #4299E1;
+
+}
+
+.header {
+    padding: 15px 15%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.headerBtn {
+    text-align: center;
+    width: 140px;
+    padding: 10px 0;
+    background-color: #4299E1;
+    color: #fff;
+    border: 2px solid transparent;
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.headerBtn a{
+    text-decoration: none;
+    color: #fff;
+}
+
+.headerBtn:hover {
+    background-color: #1A365D;
+    cursor: pointer;
+}
+
+.detail {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 100px;
+    padding: 20px;
+    border-radius: 10px;
+    min-width: 600px;
+    max-width: 70%;
+    margin: auto;
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* Book A Ride */
+.bookride, .contactus {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+    padding: 50px 15%;
+    background-color: #E2E8F0;
+}
+
+.bookride h2, .contactus h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2D3748;
+}
+
+/* Footer */
+.footer {
+      background-color: #4299E1;
+    color: #fff;
+    font-size: 30px;
+    font-weight: 600;
+    text-align: center;
+    padding: 20px 0;
+}
