@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vehicle Renting</title>
+    <link href="style3.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Top section -->
+    <nav class="navbar">
+      <h3>User Dashboard</h3>
+      <div>
+        <a class="navbar-brand" href="#">
+          <img
+            src="logo.png"
+            alt="Logo"
+            width="40"
+            height="32"
+            class="d-inline-block align-text-top"
+          />
+          Vehicle Renting
+        </a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="title">
+        <div>
+          <h1>Welcome Back, Jane Doe</h1>
+          <span>Access your user profile, browse available vehicles, and review your rental history.</span>
+        </div>
+      </div>
+
+      <div class="admin-actions">
+        <button class="headerBtn" onclick="showProfile()">User Details</button>
+        <button class="headerBtn" onclick="showVehicles()">Available Vehicles</button>
+        <button class="headerBtn" onclick="showHistory()">Rental History</button>
+        <button class="headerBtn" onclick="showBooking()">Book Now</button>
+      </div>
+    </div>
+
+    <div class="user-details viewport">
+      <h4>User Details</h4>
+      <table>
+        <tr><th>Full Name</th><td>Jane Doe</td></tr>
+        <tr><th>Email</th><td>jane.doe@example.com</td></tr>
+        <tr><th>Phone</th><td>987-654-3210</td></tr>
+        <tr><th>Member Since</th><td>March 2024</td></tr>
+        <tr><th>Current Rentals</th><td>1 vehicle rented</td></tr>
+      </table>
+    </div>
+
+    <div class="available-vehicles viewport" style="display: none;">
+      <h4>Available Vehicles</h4>
+      <table>
+        <tr>
+          <th>Registration</th>
+          <th>Model</th>
+          <th>Year</th>
+          <th>Price / Day</th>
+          <th>Status</th>
+        </tr>
+        <tr>
+          <td>BR 01 GH 1989</td>
+          <td>Toyota Innova</td>
+          <td>2022</td>
+          <td>$45</td>
+          <td>Available</td>
+        </tr>
+        <tr>
+          <td>BR 05 XY 3456</td>
+          <td>Honda City</td>
+          <td>2021</td>
+          <td>$35</td>
+          <td>Available</td>
+        </tr>
+        <tr>
+          <td>BR 10 AB 7890</td>
+          <td>Ford EcoSport</td>
+          <td>2023</td>
+          <td>$50</td>
+          <td>Available</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="book-now viewport" style="display: none;">
+      <h4>Book Now</h4>
+      <form action="" method="post">
+        <input type="text" name="name" placeholder="Full Name" required />
+        <input type="email" name="email" placeholder="Email Address" required />
+        <input type="tel" name="phone" placeholder="Phone Number" required />
+        <select name="vehicle" required>
+          <option value="">Select Vehicle</option>
+          <option value="BR 01 GH 1989">Toyota Innova</option>
+          <option value="BR 05 XY 3456">Honda City</option>
+          <option value="BR 10 AB 7890">Ford EcoSport</option>
+        </select>
+        <input type="date" name="booking_date" placeholder="Booking Date" required />
+        <input type="number" name="duration" placeholder="Duration (days)" required />
+        <input type="text" name="license" placeholder="Driver's License Number" required />
+        <input type="text" name="aadhaar" placeholder="Aadhaar Number" required />
+        <input type="text" name="additional_info" placeholder="Additional Notes (optional)" />
+        <button type="submit">Submit Booking</button>
+      </form>
+    </div>
+
+    <div class="rental-history viewport" style="display: none;">
+      <h4>Rental History</h4>
+      <table>
+        <tr>
+          <th>Rental Date</th>
+          <th>Vehicle</th>
+          <th>Duration</th>
+          <th>Amount</th>
+          <th>Status</th>
+        </tr>
+        <tr>
+          <td>01-Apr-2026</td>
+          <td>Mahindra XUV</td>
+          <td>3 days</td>
+          <td>$150</td>
+          <td>Completed</td>
+        </tr>
+        <tr>
+          <td>18-Feb-2026</td>
+          <td>Hyundai Verna</td>
+          <td>5 days</td>
+          <td>$175</td>
+          <td>Completed</td>
+        </tr>
+        <tr>
+          <td>03-Jan-2026</td>
+          <td>Maruti Swift</td>
+          <td>2 days</td>
+          <td>$60</td>
+          <td>Completed</td>
+        </tr>
+      </table>
+    </div>
+
+    <script>
+      window.onload = function () {
+        showProfile();
+      };
+
+      function showProfile() {
+        document.querySelector('.user-details').style.display = 'block';
+        document.querySelector('.available-vehicles').style.display = 'none';
+        document.querySelector('.book-now').style.display = 'none';
+        document.querySelector('.rental-history').style.display = 'none';
+      }
+
+      function showVehicles() {
+        document.querySelector('.user-details').style.display = 'none';
+        document.querySelector('.available-vehicles').style.display = 'block';
+        document.querySelector('.book-now').style.display = 'none';
+        document.querySelector('.rental-history').style.display = 'none';
+      }
+
+      function showBooking() {
+        document.querySelector('.user-details').style.display = 'none';
+        document.querySelector('.available-vehicles').style.display = 'none';
+        document.querySelector('.book-now').style.display = 'block';
+        document.querySelector('.rental-history').style.display = 'none';
+      }
+
+      function showHistory() {
+        document.querySelector('.user-details').style.display = 'none';
+        document.querySelector('.available-vehicles').style.display = 'none';
+        document.querySelector('.book-now').style.display = 'none';
+        document.querySelector('.rental-history').style.display = 'block';
+      }
+    </script>
+  </body>
+</html>

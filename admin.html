@@ -35,6 +35,7 @@
       <div class="admin-actions">
         <button class="headerBtn" onclick="add()">Add New Vehicle</button>
         <button class="headerBtn" onclick="manage()">Manage Bookings</button>
+        <button class="headerBtn" onclick="pendingBookings()">Pending Bookings</button>
         <button class="headerBtn" onclick="viewCustomers()">View Customers</button>
         <button class="headerBtn" onclick="generateReports()">Generate Reports</button>
       </div>
@@ -99,33 +100,50 @@
       </form>
     </div>
 
-    <!-- view customers -->
-    <div class="view-customers viewport">
-      <h4>View Customers</h4>
+    <!-- pending bookings -->
+    <div class="pending-bookings viewport" style="display: none;">
+      <h4>Pending Bookings</h4>
       <table>
         <tr>
-          <th>Name</th>
-          <th>Contact</th>
-          <th>Date</th>
-          <th>Vehicle No</th>
-          <th>Driver's License</th>
-          <th>Aaddhar</th>
-          <th>Status</th>
+          <th>Customer</th>
+          <th>Vehicle</th>
+          <th>Booking Date</th>
+          <th>Duration</th>
+          <th>License</th>
+          <th>Aadhaar</th>
+          <th>Action</th>
         </tr>
         <tr>
-          <td>John Doe</td>
-          <td>123-456-7890</td>
-          <td>25-10-2024</td>
-          <td>BR 01 GH 1989</td>
-          <td>DL123456</td>
-          <td>AADHAR123456</td>
-          <td>Paid</td>
+          <td>Jane Doe</td>
+          <td>Toyota Innova</td>
+          <td>2026-04-20</td>
+          <td>4 days</td>
+          <td>DL987654</td>
+          <td>AADHAR987654</td>
+          <td>
+            <button class="headerBtn" onclick="handleBooking(this, 'accepted')">Accept</button>
+            <button class="headerBtn reject" onclick="handleBooking(this, 'rejected')">Reject</button>
+          </td>
+        </tr>
+        <tr>
+          <td>Ravi Kumar</td>
+          <td>Honda City</td>
+          <td>2026-04-22</td>
+          <td>2 days</td>
+          <td>DL246810</td>
+          <td>AADHAR246810</td>
+          <td>
+            <button class="headerBtn" onclick="handleBooking(this, 'accepted')">Accept</button>
+            <button class="headerBtn reject" onclick="handleBooking(this, 'rejected')">Reject</button>
+          </td>
         </tr>
       </table>
     </div>
 
-    <!-- // generate reports -->
-    <div class="generate-reports viewport">
+    <!-- view customers -->
+    <div class="view-customers viewport">
+      <h4>View Customers</h4>
+      <table>
       <h4>Generate Reports</h4>
       <table>
         <tr>
@@ -162,15 +180,31 @@
         function viewCustomers() {
           document.querySelector('.add-vehicle').style.display = 'none';
           document.querySelector('.manage-bookings').style.display = 'none';
+          document.querySelector('.pending-bookings').style.display = 'none';
           document.querySelector('.view-customers').style.display = 'block';
+          document.querySelector('.generate-reports').style.display = 'none';
+        }
+
+        function pendingBookings() {
+          document.querySelector('.add-vehicle').style.display = 'none';
+          document.querySelector('.manage-bookings').style.display = 'none';
+          document.querySelector('.pending-bookings').style.display = 'block';
+          document.querySelector('.view-customers').style.display = 'none';
           document.querySelector('.generate-reports').style.display = 'none';
         }
 
         function generateReports() {
           document.querySelector('.add-vehicle').style.display = 'none';
           document.querySelector('.manage-bookings').style.display = 'none';
+          document.querySelector('.pending-bookings').style.display = 'none';
           document.querySelector('.view-customers').style.display = 'none';
           document.querySelector('.generate-reports').style.display = 'block';
+        }
+
+        function handleBooking(button, status) {
+          const row = button.closest('tr');
+          const actionCell = row.querySelector('td:last-child');
+          actionCell.innerHTML = `<span class="status-label ${status}">${status.charAt(0).toUpperCase() + status.slice(1)}</span>`;
         }
       </script>
   </body>

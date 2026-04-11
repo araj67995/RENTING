@@ -101,6 +101,34 @@ button:hover {
     transform: translateY(-1px);
 }
 
+.headerBtn.reject,
+button.reject {
+    background-color: #e53e3e;
+}
+
+.headerBtn.reject:hover,
+button.reject:hover {
+    background-color: #9b2c2c;
+}
+
+.status-label {
+    display: inline-flex;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+    text-transform: capitalize;
+}
+
+.status-label.accepted {
+    background-color: #2f855a;
+}
+
+.status-label.rejected {
+    background-color: #c53030;
+}
+
 .viewport {
     width: min(100%, 900px);
     background: rgba(255, 255, 255, 0.95);
@@ -134,6 +162,8 @@ form {
 }
 
 input[type="text"],
+input[type="email"],
+input[type="tel"],
 input[type="number"],
 input[type="date"],
 select {
